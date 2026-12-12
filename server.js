@@ -4,7 +4,10 @@ const session=require("express-session"), SQLiteStore=require("connect-sqlite3")
 const Database=require("better-sqlite3"), helmet=require("helmet"), rateLimit=require("express-rate-limit");
 const nodemailer=require("nodemailer"), passport=require("passport"), GoogleStrategy=require("passport-google-oauth20").Strategy;
 const {Server}=require("socket.io");
-const app=express(); const db=new Database(process.env.DB_FILE||"data/site.sqlite");
+const app=express();
+const fs=require("fs");
+fs.mkdirSync("data",{recursive:true});
+const db=new Database(process.env.DB_FILE||"data/site.sqlite");
 db.pragma("journal_mode = WAL");
 db.exec(`
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT UNIQUE NOT NULL, password_hash TEXT, google_id TEXT, verified INTEGER DEFAULT 0, role TEXT DEFAULT 'member', created_at TEXT DEFAULT CURRENT_TIMESTAMP);
